@@ -8,7 +8,7 @@ public class JPAUtil {
 	
 	private static EntityManagerFactory emf = Persistence.createEntityManagerFactory("MeuUnit");
 	
-	public static EntityManager createEntityManager() {
+	public static EntityManager getEntityManager() {
 		return emf.createEntityManager();
 	}
 

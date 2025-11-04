@@ -7,13 +7,35 @@
 	xmlns:p="http://primefaces.org/ui"
 	xmlns:f="http://xmlns.jcp.org/jsf/core">
 	
-	<h:head><title>Cadastro - Pessoa</title></h:head>
+	<h:head><title>Lista - Pessoas</title></h:head>
 
 	<h:body>
 	
-			<h1>Teste</h1>	
-			<p:link value="Cadastro" outcome="index"/>
-			
+	
+			<h:form>			
+				<p:inputNumber value="#{pessoaBean.filtroNumero}" decimalPlaces="0" thousandSeparator="" placeholder="Filtrar por idade maior que" minValue="1" maxValue="149"/>
+				<p:commandButton icon="pi pi-search" styleClass="rounded-button ui-button-success" onclick="" action="#{pessoaBean.filtrarMaiorIdade()}" update="@form"/>
+						<p:dataTable value = "#{pessoaBean.listaPessoas}" var="pessoa">
+														
+								<p:column headerText="Id">
+								<p:outputLabel value="#{pessoa.id}"/>
+								</p:column>
+								
+								<p:column headerText="Nome">
+									<p:outputLabel value="#{pessoa.nome}"/>
+								</p:column>
+											
+								<p:column headerText="Idade">
+									<p:outputLabel value="#{pessoa.idade}"/>
+								</p:column>
+								
+								<p:column headerText="Remover Registro">
+									<p:commandButton value="Remover" action="#{pessoaBean.remover(pessoa)}" update="@form"/>
+								</p:column>
+						
+						</p:dataTable>	
+				<p:link value="Cadastrar" outcome="index"/>
+			</h:form>
 			
 	</h:body>
 

@@ -1,5 +1,6 @@
 package controller;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import javax.faces.bean.ManagedBean;
@@ -14,10 +15,10 @@ import model.PessoaDAO;
 public class PessoaBean {
 	private Pessoa pessoa = new Pessoa();
 	private List<Pessoa> listaPessoas;
+	private Integer filtroNumero;
 	
 	public void salvar() {
 		PessoaDAO.salvar(pessoa);
-		listaPessoas.add(pessoa);
 		System.out.println(pessoa.getNome() + " salvo com sucesso!");
 		pessoa = new Pessoa();
 		}
@@ -25,6 +26,12 @@ public class PessoaBean {
 	public void remover(Pessoa pessoa) {
 		PessoaDAO.remover(pessoa);
 		listaPessoas = null;
+	}
+	
+	
+	public void filtrarMaiorIdade() {
+		List<Pessoa>listaFiltrada = PessoaDAO.listarMaiorParametro(filtroNumero);
+		this.listaPessoas = listaFiltrada;
 		
 	}
 	
@@ -39,14 +46,25 @@ public class PessoaBean {
 
 	public List<Pessoa> getListaPessoas() {
 		if(listaPessoas == null) {
-			
+			listaPessoas = PessoaDAO.listarPessoas(); 
 		}
 		return listaPessoas;
 	}
+	
 
 	public void setListaPessoas(List<Pessoa> listaPessoas) {
 		this.listaPessoas = listaPessoas;
 	}
+
+	public Integer getFiltroNumero() {
+		return filtroNumero;
+	}
+
+	public void setFiltroNumero(Integer filtroNumero) {
+		this.filtroNumero = filtroNumero;
+	}
+	
+	
 	
 	
 }
